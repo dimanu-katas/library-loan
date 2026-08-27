@@ -1,0 +1,17 @@
+version: '3'
+
+tasks:
+  test:
+    desc: Run the test suite
+    cmds:
+      - ./gradlew test
+
+  build:
+    desc: Build the project
+    cmds:
+      - ./gradlew build
+
+  lint:
+    desc: Check code formatting with Spotless
+    cmds:
+      - ./gradlew spotlessCheck
