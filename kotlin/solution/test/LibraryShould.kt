@@ -10,6 +10,17 @@ class LibraryShould {
 
         val borrowedBooks = library.checkBorrowedBooks(newMember)
 
-        assertEquals(0, borrowedBooks)
+        assertEquals(emptySet(), borrowedBooks)
+    }
+
+    @Test
+    fun `allow to borrow an available book`(){
+        val book = "Domain Driven Design"
+        val member = "Alice"
+        val library = Library()
+
+        library.borrow(book, member)
+
+        assertEquals(setOf(book), library.checkBorrowedBooks(member))
     }
 }
