@@ -26,6 +26,7 @@ dependencies {
 
     testImplementation("org.jetbrains.kotlin:kotlin-test")
     testImplementation("io.mockk:mockk:1.13.5")
+    testImplementation("org.junit.jupiter:junit-jupiter-params:5.12.2")
 }
 
 configure<com.diffplug.gradle.spotless.SpotlessExtension> {
