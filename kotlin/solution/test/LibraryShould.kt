@@ -8,10 +8,14 @@ import kotlin.test.assertEquals
 
 class LibraryShould {
     companion object {
+        private const val ANY_MEMBER = "Alice"
+        private const val ANY_BOOK = "Domain Driven Design"
+        private const val OTHER_BOOK = "Clean Code"
+
         @JvmStatic
         fun borrowedScenarios(): Stream<Arguments> = Stream.of(
-            Arguments.of(setOf("Domain Driven Design")),
-            Arguments.of(setOf("Domain Driven", "Clean Code")),
+            Arguments.of(setOf(ANY_BOOK)),
+            Arguments.of(setOf(ANY_BOOK, OTHER_BOOK)),
         )
     }
 
@@ -24,28 +28,22 @@ class LibraryShould {
 
     @Test
     fun `show no borrowed books for new member`(){
-        val newMember = "Alice"
-
-        val borrowedBooks = library.checkBorrowedBooks(newMember)
+        val borrowedBooks = library.checkBorrowedBooks(ANY_MEMBER)
 
         assertEquals(emptySet(), borrowedBooks)
     }
 
     @Test
     fun `allow to borrow an available book`(){
-        val book = "Domain Driven Design"
-        val member = "Alice"
-
-        library.borrow(book, member)
+        library.borrow(ANY_BOOK, ANY_MEMBER)
     }
 
     @ParameterizedTest
     @MethodSource("borrowedScenarios")
     fun `show member's borrowed books`(booksToBorrow: Set<String>){
-        val member = "Alice"
 
-        booksToBorrow.forEach { book -> library.borrow(book, member) }
+        booksToBorrow.forEach { book -> library.borrow(book, ANY_MEMBER) }
 
-        assertEquals(booksToBorrow, library.checkBorrowedBooks(member))
+        assertEquals(booksToBorrow, library.checkBorrowedBooks(ANY_MEMBER))
     }
 }
