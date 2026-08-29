@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.MethodSource
@@ -14,10 +15,16 @@ class LibraryShould {
         )
     }
 
+    private lateinit var library: Library
+
+    @BeforeEach
+    fun setUp(){
+        library = Library()
+    }
+
     @Test
     fun `show no borrowed books for new member`(){
         val newMember = "Alice"
-        val library = Library()
 
         val borrowedBooks = library.checkBorrowedBooks(newMember)
 
@@ -28,7 +35,6 @@ class LibraryShould {
     fun `allow to borrow an available book`(){
         val book = "Domain Driven Design"
         val member = "Alice"
-        val library = Library()
 
         library.borrow(book, member)
     }
@@ -37,7 +43,6 @@ class LibraryShould {
     @MethodSource("borrowedScenarios")
     fun `show member's borrowed books`(booksToBorrow: Set<String>){
         val member = "Alice"
-        val library = Library()
 
         booksToBorrow.forEach { book -> library.borrow(book, member) }
 
