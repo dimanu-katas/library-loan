@@ -5,12 +5,13 @@ import org.junit.jupiter.params.provider.MethodSource
 import java.util.stream.Stream
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 
 class LibraryShould {
     companion object {
         private const val ANY_MEMBER = "Alice"
-        private const val ANY_BOOK = "Domain Driven Design"
-        private const val OTHER_BOOK = "Clean Code"
+        private val ANY_BOOK = Book("Domain Driven Design")
+        private val OTHER_BOOK = Book("Clean Code")
 
         @JvmStatic
         fun borrowedScenarios(): Stream<Arguments> = Stream.of(
@@ -40,10 +41,17 @@ class LibraryShould {
 
     @ParameterizedTest
     @MethodSource("borrowedScenarios")
-    fun `show member's borrowed books`(booksToBorrow: Set<String>){
+    fun `show member's borrowed books`(booksToBorrow: Set<Book>){
 
         booksToBorrow.forEach { book -> library.borrow(book, ANY_MEMBER) }
 
         assertEquals(booksToBorrow, library.checkBorrowedBooks(ANY_MEMBER))
+    }
+
+    @Test
+    fun `show borrowed book as not available`(){
+        library.borrow(ANY_BOOK, ANY_MEMBER)
+
+        assertFalse { ANY_BOOK.isAvailable() }
     }
 }
