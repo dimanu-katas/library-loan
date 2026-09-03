@@ -1,4 +1,5 @@
 import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.MethodSource
@@ -10,6 +11,7 @@ import kotlin.test.assertFalse
 class LibraryShould {
     companion object {
         private const val ANY_MEMBER = "Alice"
+        private const val OTHER_MEMBER = "Bob"
         private val ANY_BOOK = Book("Domain Driven Design")
         private val OTHER_BOOK = Book("Clean Code")
 
@@ -53,5 +55,13 @@ class LibraryShould {
         library.borrow(ANY_BOOK, ANY_MEMBER)
 
         assertFalse { ANY_BOOK.isAvailable() }
+    }
+
+    @Test
+    fun `not allow to borrow a borrowed book`(){
+        library.borrow(ANY_BOOK, ANY_MEMBER)
+
+        assertThrows<BookIsNotAvailable> { library.borrow(ANY_BOOK, OTHER_MEMBER) }
+
     }
 }

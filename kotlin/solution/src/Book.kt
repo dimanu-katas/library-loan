@@ -3,6 +3,14 @@ class Book(private val name: String) {
 
     fun isAvailable(): Boolean = isAvailable
     fun borrow(){
+        if (!isAvailable) {
+            throw BookIsNotAvailable(name)
+        }
         isAvailable = false
     }
 }
+
+
+class BookIsNotAvailable(
+    bookName: String,
+) : RuntimeException("Book $bookName is not available")
