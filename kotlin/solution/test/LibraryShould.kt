@@ -64,4 +64,14 @@ class LibraryShould {
         assertThrows<BookIsNotAvailable> { library.borrow(ANY_BOOK, OTHER_MEMBER) }
 
     }
+
+    @Test
+    fun `keep previous borrower when book is already borrowed`(){
+        library.borrow(ANY_BOOK, ANY_MEMBER)
+
+        assertThrows<BookIsNotAvailable> { library.borrow(ANY_BOOK, OTHER_MEMBER) }
+
+        assertEquals(setOf(ANY_BOOK), library.checkBorrowedBooks(ANY_MEMBER))
+        assertEquals(emptySet(), library.checkBorrowedBooks(OTHER_MEMBER))
+    }
 }
