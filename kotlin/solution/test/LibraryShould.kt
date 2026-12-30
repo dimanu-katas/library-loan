@@ -2,6 +2,7 @@ import org.junit.jupiter.api.assertThrows
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class LibraryShould {
     private val anyMember = "Alice"
@@ -74,5 +75,15 @@ class LibraryShould {
         val bookToBorrow = BookExample.available()
 
         assertThrows<LoanLimitExceeded> { library.borrow(bookToBorrow, anyMember) }
+    }
+
+    @Test
+    fun `keep book available when member exceeded loan limit`() {
+        val borrowedBooks = setOf(BookExample.available(), BookExample.available(), BookExample.available())
+        borrowedBooks.forEach { library.borrow(it, anyMember) }
+        val bookToBorrow = BookExample.available()
+
+        assertThrows<LoanLimitExceeded> { library.borrow(bookToBorrow, anyMember) }
+        assertTrue(bookToBorrow.isAvailable())
     }
 }
