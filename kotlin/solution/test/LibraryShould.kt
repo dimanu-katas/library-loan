@@ -37,7 +37,7 @@ class LibraryShould {
     }
 
     @Test
-    fun `make borrowed book not available`(){
+    fun `make borrowed book unavailable`(){
         val book = BookExample.available()
 
         library.borrow(book, anyMember)
@@ -54,7 +54,16 @@ class LibraryShould {
         assertThrows<BookIsNotAvailable> { library.borrow(book, otherMember) }
     }
 
-        assertThrows<BookIsNotAvailable> { library.borrow(ANY_BOOK, OTHER_MEMBER) }
+    @Test
+    fun `allow to borrow up to three books to the same member`(){
+        val firstBook = BookExample.available("DDD")
+        val secondBook = BookExample.available("Clean Code")
+        val thirdBook = BookExample.available("XP Explained")
 
+        library.borrow(firstBook, anyMember)
+        library.borrow(secondBook, anyMember)
+        library.borrow(thirdBook, anyMember)
+
+        assertEquals(setOf(firstBook, secondBook, thirdBook), library.checkBorrowedBooks(anyMember))
     }
 }
