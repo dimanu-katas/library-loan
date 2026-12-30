@@ -14,7 +14,6 @@ class Book(private val name: String) {
     }
 
     override fun toString(): String = "Book(name=$name, isAvailable=$isAvailable)"
-
 }
 
 class BookIsNotAvailable(

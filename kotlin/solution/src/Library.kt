@@ -24,10 +24,11 @@ class Library {
     }
 
     private fun ensureBookBelongsToMember(member: String, book: Book): MutableSet<Book> {
-        val memberBooks = borrowedBooks[member]
-        if (memberBooks.isNullOrEmpty() || !memberBooks.contains(book)) throw OtherMemberCannotReturnABook()
-        return memberBooks
+        if (hasBorrowed(member, book)) return borrowedBooks[member]!!
+        throw OtherMemberCannotReturnABook()
     }
+
+    private fun hasBorrowed(member: String, book: Book): Boolean = borrowedBooks[member]?.contains(book) ?: false
 
     private fun ensureBookIsBorrowed(book: Book) {
         if (book.isAvailable()) throw AvailableBookCannotBeReturned()
