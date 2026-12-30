@@ -16,6 +16,7 @@ class Library {
     fun takeBack(book: Book, member: String) {
         if (book.isAvailable()) throw AvailableBookCannotBeReturned()
         if (borrowedBooks[member].isNullOrEmpty()) throw OtherMemberCannotReturnABook()
+        book.takeBack()
     }
 
     private fun registerBorrowedBook(member: String, book: Book) {

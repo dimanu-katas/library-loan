@@ -4,18 +4,28 @@ import kotlin.test.assertTrue
 
 class BookShould {
     @Test
-    fun `be available`() {
+    fun `be available by default`() {
         val book = Book(name = "Book")
 
-        assertTrue { book.isAvailable() }
+        assertTrue(book.isAvailable())
     }
 
     @Test
-    fun `not be available`() {
+    fun `be unavailable after borrowing it`() {
         val book = Book(name = "Book")
 
         book.borrow()
 
-        assertFalse { book.isAvailable() }
+        assertFalse(book.isAvailable())
+    }
+
+    @Test
+    fun `be available after taking it back`() {
+        val book = Book(name = "Book")
+        book.borrow()
+
+        book.takeBack()
+
+        assertTrue(book.isAvailable())
     }
 }

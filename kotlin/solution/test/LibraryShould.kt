@@ -110,4 +110,14 @@ class LibraryShould {
 
         assertThrows<OtherMemberCannotReturnABook> { library.takeBack(book, otherMember) }
     }
+
+    @Test
+    fun `return borrowed book`() {
+        val book = BookExample.available()
+        library.borrow(book, anyMember)
+
+        library.takeBack(book, anyMember)
+
+        assertTrue(book.isAvailable())
+    }
 }

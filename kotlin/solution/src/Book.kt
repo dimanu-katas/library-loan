@@ -9,7 +9,12 @@ class Book(private val name: String) {
         isAvailable = false
     }
 
+    fun takeBack() {
+        isAvailable = true
+    }
+
     override fun toString(): String = "Book(name=$name, isAvailable=$isAvailable)"
+
 }
 
 class BookIsNotAvailable(
