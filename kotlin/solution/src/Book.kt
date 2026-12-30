@@ -8,6 +8,8 @@ class Book(private val name: String) {
         }
         isAvailable = false
     }
+
+    override fun toString(): String = "Book(name=$name, isAvailable=$isAvailable)"
 }
 
 

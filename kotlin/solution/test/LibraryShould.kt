@@ -6,8 +6,6 @@ import kotlin.test.assertFalse
 class LibraryShould {
     private val anyMember = "Alice"
     private val otherMember = "Bob"
-    private val anyBook = Book("Domain Driven Design")
-    private val otherBook = Book("Clean Code")
 
     private val library: Library = Library()
 
@@ -20,29 +18,40 @@ class LibraryShould {
 
     @Test
     fun `allow to borrow an available book`(){
-        library.borrow(anyBook, anyMember)
+        val book = BookExample.available()
+
+        library.borrow(book, anyMember)
+
+        assertEquals(setOf(book), library.checkBorrowedBooks(anyMember))
     }
 
     @Test
-    fun `show member's borrowed books`(){
-        val booksToBorrow = setOf(anyBook, otherBook)
-        booksToBorrow.forEach { book -> library.borrow(book, anyMember) }
+    fun `show all books borrowed by a member`(){
+        val firstBook = BookExample.available("DDD")
+        val secondBook = BookExample.available("Clean Code")
 
-        assertEquals(booksToBorrow, library.checkBorrowedBooks(anyMember))
+        library.borrow(firstBook, anyMember)
+        library.borrow(secondBook, anyMember)
+
+        assertEquals(setOf(firstBook, secondBook), library.checkBorrowedBooks(anyMember))
     }
 
     @Test
     fun `make borrowed book not available`(){
-        library.borrow(anyBook, anyMember)
+        val book = BookExample.available()
 
-        assertFalse { anyBook.isAvailable() }
+        library.borrow(book, anyMember)
+
+        assertFalse(book.isAvailable())
     }
 
     @Test
     fun `reject borrow request when book is already borrowed`(){
-        library.borrow(anyBook, anyMember)
+        val book = BookExample.available()
 
-        assertThrows<BookIsNotAvailable> { library.borrow(anyBook, otherMember) }
+        library.borrow(book, anyMember)
+
+        assertThrows<BookIsNotAvailable> { library.borrow(book, otherMember) }
     }
 
         assertThrows<BookIsNotAvailable> { library.borrow(ANY_BOOK, OTHER_MEMBER) }
