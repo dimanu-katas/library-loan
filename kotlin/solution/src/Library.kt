@@ -1,4 +1,8 @@
 class Library {
+    companion object {
+        private const val LOAN_LIMIT: Int = 3
+    }
+
     private var borrowedBooks = mutableMapOf<String, MutableSet<Book>>()
 
     fun checkBorrowedBooks(member: String): Set<Book> {
@@ -6,7 +10,17 @@ class Library {
     }
 
     fun borrow(book: Book, member: String) {
+        ensureMemberIsWithinLoanLimit(member)
         book.borrow()
         borrowedBooks.getOrPut(member) { mutableSetOf() }.add(book)
     }
+
+    private fun ensureMemberIsWithinLoanLimit(member: String) {
+        val borrowedBooks = borrowedBooks[member]
+        if (borrowedBooks.isNullOrEmpty()) return
+        if (borrowedBooks.size < LOAN_LIMIT) return
+        throw LoanLimitExceeded()
+    }
 }
+
+class LoanLimitExceeded() : RuntimeException("You have reached the maximum limit of borrowed books: 3")

@@ -66,4 +66,13 @@ class LibraryShould {
 
         assertEquals(setOf(firstBook, secondBook, thirdBook), library.checkBorrowedBooks(anyMember))
     }
+
+    @Test
+    fun `reject borrow request when member exceeds loan limit`() {
+        val borrowedBooks = setOf(BookExample.available(), BookExample.available(), BookExample.available())
+        borrowedBooks.forEach { library.borrow(it, anyMember) }
+        val bookToBorrow = BookExample.available()
+
+        assertThrows<LoanLimitExceeded> { library.borrow(bookToBorrow, anyMember) }
+    }
 }
