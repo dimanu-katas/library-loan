@@ -39,7 +39,7 @@ class LibraryShould {
     }
 
     @Test
-    fun `not allow to borrow a borrowed book`(){
+    fun `reject borrow request when book is already borrowed`(){
         library.borrow(anyBook, anyMember)
 
         assertThrows<BookIsNotAvailable> { library.borrow(anyBook, otherMember) }
