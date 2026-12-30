@@ -9,27 +9,38 @@ class Library {
 
     fun borrow(book: Book, member: String) {
         ensureMemberIsWithinLoanLimit(member)
-        book.borrow()
         registerBorrowedBook(member, book)
     }
 
     fun takeBack(book: Book, member: String) {
-        if (book.isAvailable()) throw AvailableBookCannotBeReturned()
-        val memberBooks = borrowedBooks[member]
-        if (memberBooks.isNullOrEmpty()) throw OtherMemberCannotReturnABook()
-        if (!memberBooks.contains(book)) throw OtherMemberCannotReturnABook()
+        ensureBookIsBorrowed(book)
+        val memberBooks = ensureBookBelongsToMember(member, book)
+        registerReturnedBook(book, memberBooks)
+    }
+
+    private fun registerReturnedBook(book: Book, memberBooks: MutableSet<Book>) {
         book.takeBack()
         memberBooks.remove(book)
     }
 
+    private fun ensureBookBelongsToMember(member: String, book: Book): MutableSet<Book> {
+        val memberBooks = borrowedBooks[member]
+        if (memberBooks.isNullOrEmpty() || !memberBooks.contains(book)) throw OtherMemberCannotReturnABook()
+        return memberBooks
+    }
+
+    private fun ensureBookIsBorrowed(book: Book) {
+        if (book.isAvailable()) throw AvailableBookCannotBeReturned()
+    }
+
     private fun registerBorrowedBook(member: String, book: Book) {
+        book.borrow()
         borrowedBooks.getOrPut(member) { mutableSetOf() }.add(book)
     }
 
     private fun ensureMemberIsWithinLoanLimit(member: String) {
         val borrowedBooks = borrowedBooks[member]
-        if (borrowedBooks.isNullOrEmpty()) return
-        if (borrowedBooks.size < LOAN_LIMIT) return
+        if (borrowedBooks.isNullOrEmpty() || borrowedBooks.size < LOAN_LIMIT) return
         throw LoanLimitExceeded()
     }
 }
