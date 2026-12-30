@@ -56,7 +56,7 @@ class LibraryShould {
     }
 
     @Test
-    fun `keeps previous borrower after other member tried to borrow their book`() {
+    fun `keep previous borrower after other member tried to borrow their book`() {
         val book = BookExample.available()
         library.borrow(book, anyMember)
 
@@ -112,12 +112,22 @@ class LibraryShould {
     }
 
     @Test
-    fun `return borrowed book`() {
+    fun `allow to return borrowed book`() {
         val book = BookExample.available()
         library.borrow(book, anyMember)
 
         library.takeBack(book, anyMember)
 
         assertTrue(book.isAvailable())
+    }
+
+    @Test
+    fun `remove returned book from member borrowed books`() {
+        val book = BookExample.available()
+        library.borrow(book, anyMember)
+
+        library.takeBack(book, anyMember)
+
+        assertEquals(emptySet(), library.checkBorrowedBooks(anyMember))
     }
 }
