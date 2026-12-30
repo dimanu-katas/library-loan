@@ -139,4 +139,11 @@ class LibraryShould {
 
         assertEquals(emptySet(), library.checkBorrowedBooks(anyMember))
     }
+
+    @Test
+    fun `rejects reserving an available book`() {
+        val book = BookExample.available()
+
+        assertThrows<AvailableBookCannotBeReserved> { library.reserve(book, anyMember) }
+    }
 }
