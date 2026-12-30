@@ -12,6 +12,10 @@ class Library {
     fun borrow(book: Book, member: String) {
         ensureMemberIsWithinLoanLimit(member)
         book.borrow()
+        registerBorrowedBook(member, book)
+    }
+
+    private fun registerBorrowedBook(member: String, book: Book) {
         borrowedBooks.getOrPut(member) { mutableSetOf() }.add(book)
     }
 
