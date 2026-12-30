@@ -146,4 +146,12 @@ class LibraryShould {
 
         assertThrows<AvailableBookCannotBeReserved> { library.reserve(book, anyMember) }
     }
+
+    @Test
+    fun `rejects reserving a book borrowed by the same member`() {
+        val book = BookExample.available()
+        library.borrow(book, anyMember)
+
+        assertThrows<BookIsBorrowedByMember> { library.reserve(book, anyMember) }
+    }
 }
