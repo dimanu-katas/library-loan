@@ -1,65 +1,49 @@
-import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.assertThrows
-import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.Arguments
-import org.junit.jupiter.params.provider.MethodSource
-import java.util.stream.Stream
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 
 class LibraryShould {
-    companion object {
-        private const val ANY_MEMBER = "Alice"
-        private const val OTHER_MEMBER = "Bob"
-        private val ANY_BOOK = Book("Domain Driven Design")
-        private val OTHER_BOOK = Book("Clean Code")
+    private val anyMember = "Alice"
+    private val otherMember = "Bob"
+    private val anyBook = Book("Domain Driven Design")
+    private val otherBook = Book("Clean Code")
 
-        @JvmStatic
-        fun borrowedScenarios(): Stream<Arguments> = Stream.of(
-            Arguments.of(setOf(ANY_BOOK)),
-            Arguments.of(setOf(ANY_BOOK, OTHER_BOOK)),
-        )
-    }
-
-    private lateinit var library: Library
-
-    @BeforeEach
-    fun setUp(){
-        library = Library()
-    }
+    private val library: Library = Library()
 
     @Test
     fun `show no borrowed books for new member`(){
-        val borrowedBooks = library.checkBorrowedBooks(ANY_MEMBER)
+        val borrowedBooks = library.checkBorrowedBooks(anyMember)
 
         assertEquals(emptySet(), borrowedBooks)
     }
 
     @Test
     fun `allow to borrow an available book`(){
-        library.borrow(ANY_BOOK, ANY_MEMBER)
-    }
-
-    @ParameterizedTest
-    @MethodSource("borrowedScenarios")
-    fun `show member's borrowed books`(booksToBorrow: Set<Book>){
-
-        booksToBorrow.forEach { book -> library.borrow(book, ANY_MEMBER) }
-
-        assertEquals(booksToBorrow, library.checkBorrowedBooks(ANY_MEMBER))
+        library.borrow(anyBook, anyMember)
     }
 
     @Test
-    fun `show borrowed book as not available`(){
-        library.borrow(ANY_BOOK, ANY_MEMBER)
+    fun `show member's borrowed books`(){
+        val booksToBorrow = setOf(anyBook, otherBook)
+        booksToBorrow.forEach { book -> library.borrow(book, anyMember) }
 
-        assertFalse { ANY_BOOK.isAvailable() }
+        assertEquals(booksToBorrow, library.checkBorrowedBooks(anyMember))
+    }
+
+    @Test
+    fun `make borrowed book not available`(){
+        library.borrow(anyBook, anyMember)
+
+        assertFalse { anyBook.isAvailable() }
     }
 
     @Test
     fun `not allow to borrow a borrowed book`(){
-        library.borrow(ANY_BOOK, ANY_MEMBER)
+        library.borrow(anyBook, anyMember)
+
+        assertThrows<BookIsNotAvailable> { library.borrow(anyBook, otherMember) }
+    }
 
         assertThrows<BookIsNotAvailable> { library.borrow(ANY_BOOK, OTHER_MEMBER) }
 
