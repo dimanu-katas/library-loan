@@ -15,9 +15,11 @@ class Library {
 
     fun takeBack(book: Book, member: String) {
         if (book.isAvailable()) throw AvailableBookCannotBeReturned()
-        if (borrowedBooks[member].isNullOrEmpty()) throw OtherMemberCannotReturnABook()
+        val memberBooks = borrowedBooks[member]
+        if (memberBooks.isNullOrEmpty()) throw OtherMemberCannotReturnABook()
+        if (!memberBooks.contains(book)) throw OtherMemberCannotReturnABook()
         book.takeBack()
-        borrowedBooks[member]!!.remove(book)
+        memberBooks.remove(book)
     }
 
     private fun registerBorrowedBook(member: String, book: Book) {

@@ -112,6 +112,15 @@ class LibraryShould {
     }
 
     @Test
+    fun `reject returning a book by other member that is not the borrower even if it has borrowed books`() {
+        val book = BookExample.available()
+        library.borrow(book, anyMember)
+        library.borrow(BookExample.available(), otherMember)
+
+        assertThrows<OtherMemberCannotReturnABook> { library.takeBack(book, otherMember) }
+    }
+
+    @Test
     fun `allow to return borrowed book`() {
         val book = BookExample.available()
         library.borrow(book, anyMember)
