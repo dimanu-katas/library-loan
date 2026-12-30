@@ -95,4 +95,11 @@ class LibraryShould {
         assertThrows<LoanLimitExceeded> { library.borrow(bookToBorrow, anyMember) }
         assertTrue(bookToBorrow.isAvailable())
     }
+
+    @Test
+    fun `reject returning a book that is not borrowed`() {
+        val book = BookExample.available()
+
+        assertThrows<AvailableBookCannotBeReturned> { library.takeBack(book) }
+    }
 }

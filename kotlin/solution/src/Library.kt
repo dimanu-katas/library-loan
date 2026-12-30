@@ -13,6 +13,10 @@ class Library {
         registerBorrowedBook(member, book)
     }
 
+    fun takeBack(book: Book) {
+        if (book.isAvailable()) throw AvailableBookCannotBeReturned()
+    }
+
     private fun registerBorrowedBook(member: String, book: Book) {
         borrowedBooks.getOrPut(member) { mutableSetOf() }.add(book)
     }
@@ -26,3 +30,4 @@ class Library {
 }
 
 class LoanLimitExceeded : RuntimeException("You have reached the maximum limit of borrowed books: 3")
+class AvailableBookCannotBeReturned : RuntimeException("Available books cannot be returned")
