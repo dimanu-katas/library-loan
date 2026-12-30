@@ -56,6 +56,15 @@ class LibraryShould {
     }
 
     @Test
+    fun `keeps previous borrower after other member tried to borrow their book`() {
+        val book = BookExample.available()
+        library.borrow(book, anyMember)
+
+        assertThrows<BookIsNotAvailable> { library.borrow(book, otherMember) }
+        assertEquals(setOf(book), library.checkBorrowedBooks(anyMember))
+    }
+
+    @Test
     fun `allow to borrow up to three books to the same member`(){
         val firstBook = BookExample.available("DDD")
         val secondBook = BookExample.available("Clean Code")
