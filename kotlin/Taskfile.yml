@@ -12,6 +12,6 @@ tasks:
       - ./gradlew build
 
   lint:
-    desc: Check code formatting with Spotless
+    desc: Lint and format code with Spotless
     cmds:
-      - ./gradlew spotlessCheck
+      - ./gradlew :spotlessApply

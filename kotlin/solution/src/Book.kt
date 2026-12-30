@@ -2,7 +2,7 @@ class Book(private val name: String) {
     private var isAvailable: Boolean = true
 
     fun isAvailable(): Boolean = isAvailable
-    fun borrow(){
+    fun borrow() {
         if (!isAvailable) {
             throw BookIsNotAvailable(name)
         }
@@ -11,7 +11,6 @@ class Book(private val name: String) {
 
     override fun toString(): String = "Book(name=$name, isAvailable=$isAvailable)"
 }
-
 
 class BookIsNotAvailable(
     bookName: String,

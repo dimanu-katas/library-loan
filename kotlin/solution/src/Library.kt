@@ -5,9 +5,7 @@ class Library {
 
     private var borrowedBooks = mutableMapOf<String, MutableSet<Book>>()
 
-    fun checkBorrowedBooks(member: String): Set<Book> {
-        return borrowedBooks[member] ?: emptySet()
-    }
+    fun checkBorrowedBooks(member: String): Set<Book> = borrowedBooks[member] ?: emptySet()
 
     fun borrow(book: Book, member: String) {
         ensureMemberIsWithinLoanLimit(member)
@@ -27,4 +25,4 @@ class Library {
     }
 }
 
-class LoanLimitExceeded() : RuntimeException("You have reached the maximum limit of borrowed books: 3")
+class LoanLimitExceeded : RuntimeException("You have reached the maximum limit of borrowed books: 3")

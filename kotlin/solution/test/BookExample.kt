@@ -1,5 +1,5 @@
 class BookExample {
-    companion object{
+    companion object {
         fun available(name: String = "Dummy name"): Book = Book(name)
     }
 }

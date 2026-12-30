@@ -11,14 +11,14 @@ class LibraryShould {
     private val library: Library = Library()
 
     @Test
-    fun `show no borrowed books for new member`(){
+    fun `show no borrowed books for new member`() {
         val borrowedBooks = library.checkBorrowedBooks(anyMember)
 
         assertEquals(emptySet(), borrowedBooks)
     }
 
     @Test
-    fun `allow to borrow an available book`(){
+    fun `allow to borrow an available book`() {
         val book = BookExample.available()
 
         library.borrow(book, anyMember)
@@ -27,7 +27,7 @@ class LibraryShould {
     }
 
     @Test
-    fun `show all books borrowed by a member`(){
+    fun `show all books borrowed by a member`() {
         val firstBook = BookExample.available("DDD")
         val secondBook = BookExample.available("Clean Code")
 
@@ -38,7 +38,7 @@ class LibraryShould {
     }
 
     @Test
-    fun `make borrowed book unavailable`(){
+    fun `make borrowed book unavailable`() {
         val book = BookExample.available()
 
         library.borrow(book, anyMember)
@@ -47,7 +47,7 @@ class LibraryShould {
     }
 
     @Test
-    fun `reject borrow request when book is already borrowed`(){
+    fun `reject borrow request when book is already borrowed`() {
         val book = BookExample.available()
 
         library.borrow(book, anyMember)
@@ -65,7 +65,7 @@ class LibraryShould {
     }
 
     @Test
-    fun `allow to borrow up to three books to the same member`(){
+    fun `allow to borrow up to three books to the same member`() {
         val firstBook = BookExample.available("DDD")
         val secondBook = BookExample.available("Clean Code")
         val thirdBook = BookExample.available("XP Explained")
