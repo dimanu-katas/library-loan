@@ -101,7 +101,7 @@ class LibraryShould {
     fun `reject returning a book that is not borrowed`() {
         val book = BookExample.available()
 
-        assertThrows<AvailableBookCannotBeReturned> { library.takeBack(book, anyMember) }
+        assertThrows<AvailableBookCannotBeReturnedOrReserved> { library.takeBack(book, anyMember) }
     }
 
     @Test
@@ -145,7 +145,7 @@ class LibraryShould {
     fun `rejects reserving an available book`() {
         val book = BookExample.available()
 
-        assertThrows<AvailableBookCannotBeReserved> { library.reserve(book, anyMember) }
+        assertThrows<AvailableBookCannotBeReturnedOrReserved> { library.reserve(book, anyMember) }
     }
 
     @Test

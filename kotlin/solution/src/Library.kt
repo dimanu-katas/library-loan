@@ -21,7 +21,7 @@ class Library {
     }
 
     fun reserve(book: Book, member: String) {
-        if (book.isAvailable()) throw AvailableBookCannotBeReserved()
+        ensureBookIsBorrowed(book)
         if (hasBorrowed(member, book)) throw BookIsBorrowedByMember()
         if (book in reservations) throw BookAlreadyReserved()
         reservations[book] = member
@@ -44,7 +44,7 @@ class Library {
     private fun hasBorrowed(member: String, book: Book): Boolean = borrowedBooks[member]?.contains(book) ?: false
 
     private fun ensureBookIsBorrowed(book: Book) {
-        if (book.isAvailable()) throw AvailableBookCannotBeReturned()
+        if (book.isAvailable()) throw AvailableBookCannotBeReturnedOrReserved()
     }
 
     private fun registerBorrowedBookAndCleanReservations(member: String, book: Book) {
@@ -61,9 +61,8 @@ class Library {
 }
 
 class LoanLimitExceeded : RuntimeException("You have reached the maximum limit of borrowed books: 3")
-class AvailableBookCannotBeReturned : RuntimeException("Available books cannot be returned")
+class AvailableBookCannotBeReturnedOrReserved : RuntimeException("Available books cannot be returned or reserved")
 class OtherMemberCannotReturnABook : RuntimeException("Another member can't return a borrowed book")
-class AvailableBookCannotBeReserved : RuntimeException("Available books cannot be reserved")
 class BookIsBorrowedByMember : RuntimeException("Book is already borrowed by this member")
 class BookReservedForOtherMember : RuntimeException("Book is already reserved by other member")
 class BookAlreadyReserved : RuntimeException("Book is already borrowed by this member")
