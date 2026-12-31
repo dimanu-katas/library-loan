@@ -12,6 +12,7 @@ class Library {
         ensureMemberIsWithinLoanLimit(member)
         ensureBookIsNotReservedForOtherMember(book, member)
         registerBorrowedBook(member, book)
+        reservations.remove(book)
     }
 
     fun takeBack(book: Book, member: String) {
