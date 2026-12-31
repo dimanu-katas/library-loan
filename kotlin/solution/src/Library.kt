@@ -6,25 +6,42 @@ class Library {
     private var borrowedBooks = mutableMapOf<String, MutableSet<Book>>()
     private var reservations = mutableMapOf<Book, String>()
 
-    fun checkBorrowedBooks(member: String): Set<Book> = borrowedBooks[member] ?: emptySet()
+    fun checkBorrowedBooks(member: String): Set<Book> = borrowedBooks[member]?.toSet() ?: emptySet()
 
     fun borrow(book: Book, member: String) {
         ensureMemberIsWithinLoanLimit(member)
         ensureBookIsNotReservedForOtherMember(book, member)
-        registerBorrowedBookAndCleanReservations(member, book)
+        registerBorrowedBook(member, book)
+        cleanReservations(book)
     }
 
     fun takeBack(book: Book, member: String) {
         ensureBookIsBorrowed(book)
-        val memberBooks = ensureBookBelongsToMember(member, book)
-        registerReturnedBook(book, memberBooks)
+        val memberBorrowedBooks = ensureBookBelongsToMember(member, book)
+        registerReturnedBook(book, memberBorrowedBooks)
     }
 
     fun reserve(book: Book, member: String) {
         ensureBookIsBorrowed(book)
-        if (hasBorrowed(member, book)) throw BookIsBorrowedByMember()
-        if (book in reservations) throw BookAlreadyReserved()
+        ensureMemberHasNotBorrowedTheBook(member, book)
+        ensureBookIsNotReservedByOtherMember(book)
+        registerReservation(book, member)
+    }
+
+    private fun registerReservation(book: Book, member: String) {
         reservations[book] = member
+    }
+
+    private fun cleanReservations(book: Book) {
+        reservations.remove(book)
+    }
+
+    private fun ensureBookIsNotReservedByOtherMember(book: Book) {
+        if (book in reservations) throw BookAlreadyReserved()
+    }
+
+    private fun ensureMemberHasNotBorrowedTheBook(member: String, book: Book) {
+        if (hasBorrowed(member, book)) throw BookIsBorrowedByMember()
     }
 
     private fun ensureBookIsNotReservedForOtherMember(book: Book, member: String) {
@@ -47,9 +64,8 @@ class Library {
         if (book.isAvailable()) throw AvailableBookCannotBeReturnedOrReserved()
     }
 
-    private fun registerBorrowedBookAndCleanReservations(member: String, book: Book) {
+    private fun registerBorrowedBook(member: String, book: Book) {
         book.borrow()
-        reservations.remove(book)
         borrowedBooks.getOrPut(member) { mutableSetOf() }.add(book)
     }
 
