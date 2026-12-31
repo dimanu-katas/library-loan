@@ -7,6 +7,7 @@ import kotlin.test.assertTrue
 class LibraryShould {
     private val anyMember = "Alice"
     private val otherMember = "Bob"
+    private val waitingMember = "Carol"
 
     private val library: Library = Library()
 
@@ -153,5 +154,16 @@ class LibraryShould {
         library.borrow(book, anyMember)
 
         assertThrows<BookIsBorrowedByMember> { library.reserve(book, anyMember) }
+    }
+
+    @Test
+    fun `keep returned book available for member who reserved it`() {
+        val book = BookExample.available()
+        library.borrow(book, anyMember)
+        library.reserve(book, waitingMember)
+
+        library.takeBack(book, anyMember)
+
+        assertThrows<BookReservedForOtherMember> { library.borrow(book, otherMember) }
     }
 }

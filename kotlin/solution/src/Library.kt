@@ -4,11 +4,13 @@ class Library {
     }
 
     private var borrowedBooks = mutableMapOf<String, MutableSet<Book>>()
+    private var reservations = mutableMapOf<Book, String>()
 
     fun checkBorrowedBooks(member: String): Set<Book> = borrowedBooks[member] ?: emptySet()
 
     fun borrow(book: Book, member: String) {
         ensureMemberIsWithinLoanLimit(member)
+        ensureBookIsNotReservedForOtherMember(book, member)
         registerBorrowedBook(member, book)
     }
 
@@ -21,8 +23,12 @@ class Library {
     fun reserve(book: Book, member: String) {
         if (book.isAvailable()) throw AvailableBookCannotBeReserved()
         if (hasBorrowed(member, book)) throw BookIsBorrowedByMember()
+        reservations[book] = member
     }
 
+    private fun ensureBookIsNotReservedForOtherMember(book: Book, member: String) {
+        if (!reservations[book].isNullOrEmpty() && reservations[book] != member) throw BookReservedForOtherMember()
+    }
     private fun registerReturnedBook(book: Book, memberBooks: MutableSet<Book>) {
         book.takeBack()
         memberBooks.remove(book)
@@ -56,3 +62,4 @@ class AvailableBookCannotBeReturned : RuntimeException("Available books cannot b
 class OtherMemberCannotReturnABook : RuntimeException("Another member can't return a borrowed book")
 class AvailableBookCannotBeReserved : RuntimeException("Available books cannot be reserved")
 class BookIsBorrowedByMember: RuntimeException("Book is already borrowed by this member")
+class BookReservedForOtherMember: RuntimeException("Book is already reserved by other member")
