@@ -81,4 +81,4 @@ class AvailableBookCannotBeReturnedOrReserved : RuntimeException("Available book
 class OtherMemberCannotReturnABook : RuntimeException("Another member can't return a borrowed book")
 class BookIsBorrowedByMember : RuntimeException("Book is already borrowed by this member")
 class BookReservedForOtherMember : RuntimeException("Book is already reserved by other member")
-class BookAlreadyReserved : RuntimeException("Book is already borrowed by this member")
+class BookAlreadyReserved : RuntimeException("Book is already reserved by this member")
