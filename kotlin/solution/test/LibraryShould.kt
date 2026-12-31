@@ -192,4 +192,17 @@ class LibraryShould {
 
         assertEquals(setOf(book), library.checkBorrowedBooks(otherMember))
     }
+
+    @Test
+    fun `keep reservation after other member tried to reserve the same book`() {
+        val book = BookExample.available()
+        library.borrow(book, anyMember)
+        library.reserve(book, waitingMember)
+
+        assertThrows<BookAlreadyReserved> { library.reserve(book, otherMember) }
+        library.takeBack(book, anyMember)
+        library.borrow(book, waitingMember)
+
+        assertEquals(setOf(book), library.checkBorrowedBooks(waitingMember))
+    }
 }

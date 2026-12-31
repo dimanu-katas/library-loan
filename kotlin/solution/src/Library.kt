@@ -24,6 +24,7 @@ class Library {
     fun reserve(book: Book, member: String) {
         if (book.isAvailable()) throw AvailableBookCannotBeReserved()
         if (hasBorrowed(member, book)) throw BookIsBorrowedByMember()
+        if (book in reservations) throw BookAlreadyReserved()
         reservations[book] = member
     }
 
@@ -64,3 +65,4 @@ class OtherMemberCannotReturnABook : RuntimeException("Another member can't retu
 class AvailableBookCannotBeReserved : RuntimeException("Available books cannot be reserved")
 class BookIsBorrowedByMember: RuntimeException("Book is already borrowed by this member")
 class BookReservedForOtherMember: RuntimeException("Book is already reserved by other member")
+class BookAlreadyReserved : RuntimeException("Book is already borrowed by this member")
