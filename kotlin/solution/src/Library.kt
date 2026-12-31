@@ -11,8 +11,7 @@ class Library {
     fun borrow(book: Book, member: String) {
         ensureMemberIsWithinLoanLimit(member)
         ensureBookIsNotReservedForOtherMember(book, member)
-        registerBorrowedBook(member, book)
-        reservations.remove(book)
+        registerBorrowedBookAndCleanReservations(member, book)
     }
 
     fun takeBack(book: Book, member: String) {
@@ -29,7 +28,8 @@ class Library {
     }
 
     private fun ensureBookIsNotReservedForOtherMember(book: Book, member: String) {
-        if (!reservations[book].isNullOrEmpty() && reservations[book] != member) throw BookReservedForOtherMember()
+        val waitingMember = reservations[book] ?: return
+        if (waitingMember != member) throw BookReservedForOtherMember()
     }
     private fun registerReturnedBook(book: Book, memberBooks: MutableSet<Book>) {
         book.takeBack()
@@ -47,8 +47,9 @@ class Library {
         if (book.isAvailable()) throw AvailableBookCannotBeReturned()
     }
 
-    private fun registerBorrowedBook(member: String, book: Book) {
+    private fun registerBorrowedBookAndCleanReservations(member: String, book: Book) {
         book.borrow()
+        reservations.remove(book)
         borrowedBooks.getOrPut(member) { mutableSetOf() }.add(book)
     }
 
